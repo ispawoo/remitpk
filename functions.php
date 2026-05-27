@@ -144,11 +144,40 @@ function remitpk_get_js_data() {
 
 function remitpk_current_tpl() {
     global $post;
-    if ($post) {
+    
+    // First, check if post has custom template meta
+    if ($post && $post->ID) {
         $tpl = get_post_meta($post->ID, '_remitpk_tpl', true);
         if ($tpl) return $tpl;
     }
+    
+    // Check front page
     if (is_front_page()) return 'home';
+    
+    // Check for posts/single
+    if (is_singular('post')) return 'blog';
+    
+    // For pages, try to get slug-based template
+    if (is_page()) {
+        $slug = get_page_uri($post->ID);
+        $slug_map = [
+            'corridors'    => 'corridors',
+            'live-rates'   => 'rates',
+            'providers'    => 'providers',
+            'remitpk-blog' => 'blog',
+            'about'        => 'about',
+            'contact'      => 'contact',
+            'disclaimer'   => 'disclaimer',
+        ];
+        if (isset($slug_map[$slug])) return $slug_map[$slug];
+        // Fallback to post meta if exists
+        if ($post && $post->ID) {
+            $meta_tpl = get_post_meta($post->ID, '_remitpk_tpl', true);
+            if ($meta_tpl) return $meta_tpl;
+        }
+    }
+    
+    // Default fallback
     return 'home';
 }
 
@@ -522,11 +551,11 @@ function rpk_rates($cur = 'GBP') {
     // 3. Hardcoded defaults
     $defaults = [
         'GBP' => ['wise'=>['rate'=>353.20,'fee'=>4.13,'time'=>'Instant'],'worldremit'=>['rate'=>350.80,'fee'=>2.99,'time'=>'Minutes'],'remitly'=>['rate'=>349.50,'fee'=>0,'time'=>'Minutes'],'westernunion'=>['rate'=>343.20,'fee'=>9.90,'time'=>'1-2 days']],
-        'AED' => ['wise'=>['rate'=>76.40,'fee'=>1.20,'time'=>'Instant'], 'worldremit'=>['rate'=>75.80,'fee'=>0.99,'time'=>'Minutes'], 'remitly'=>['rate'=>75.20,'fee'=>0,'time'=>'Minutes'], 'westernunion'=>['rate'=>73.50,'fee'=>3.50,'time'=>'1-2 days']],
-        'SAR' => ['wise'=>['rate'=>74.85,'fee'=>1.10,'time'=>'Instant'], 'worldremit'=>['rate'=>74.20,'fee'=>0.90,'time'=>'Minutes'], 'remitly'=>['rate'=>73.80,'fee'=>0,'time'=>'Minutes'], 'westernunion'=>['rate'=>72.10,'fee'=>3.20,'time'=>'1-2 days']],
-        'USD' => ['wise'=>['rate'=>278.50,'fee'=>3.99,'time'=>'Instant'],'worldremit'=>['rate'=>276.40,'fee'=>2.99,'time'=>'Minutes'],'remitly'=>['rate'=>275.00,'fee'=>0,'time'=>'Minutes'],'westernunion'=>['rate'=>269.80,'fee'=>8.90,'time'=>'1-2 days']],
-        'CAD' => ['wise'=>['rate'=>205.60,'fee'=>3.20,'time'=>'Instant'],'worldremit'=>['rate'=>203.90,'fee'=>2.50,'time'=>'Minutes'],'remitly'=>['rate'=>202.50,'fee'=>0,'time'=>'Minutes'],'westernunion'=>['rate'=>198.20,'fee'=>6.80,'time'=>'1-2 days']],
-        'EUR' => ['wise'=>['rate'=>301.90,'fee'=>3.80,'time'=>'Instant'],'worldremit'=>['rate'=>299.40,'fee'=>2.99,'time'=>'Minutes'],'remitly'=>['rate'=>298.00,'fee'=>0,'time'=>'Minutes'],'westernunion'=>['rate'=>291.20,'fee'=>8.50,'time'=>'1-2 days']],
+        'AED' => ['wise'=>['rate'=>76.40,'fee'=>1.20,'time'=>'Instant'], 'worldremit'=>['rate'=>75.80,'fee'=>0.99,'time'=>'Minutes'], 'remitly'=>['rate'=>75.20,'fee'=>0,'time'=>'Minutes'], 'westernunion'=>['rate'=>73.50,'fee'=>2.50,'time'=>'1-2 days']],
+        'SAR' => ['wise'=>['rate'=>74.85,'fee'=>1.10,'time'=>'Instant'], 'worldremit'=>['rate'=>74.20,'fee'=>0.90,'time'=>'Minutes'], 'remitly'=>['rate'=>73.80,'fee'=>0,'time'=>'Minutes'], 'westernunion'=>['rate'=>72.40,'fee'=>2.30,'time'=>'1-2 days']],
+        'USD' => ['wise'=>['rate'=>278.50,'fee'=>3.99,'time'=>'Instant'],'worldremit'=>['rate'=>276.40,'fee'=>2.99,'time'=>'Minutes'],'remitly'=>['rate'=>275.00,'fee'=>0,'time'=>'Minutes'],'westernunion'=>['rate'=>271.80,'fee'=>7.50,'time'=>'1-2 days']],
+        'CAD' => ['wise'=>['rate'=>205.60,'fee'=>3.20,'time'=>'Instant'],'worldremit'=>['rate'=>203.90,'fee'=>2.50,'time'=>'Minutes'],'remitly'=>['rate'=>202.50,'fee'=>0,'time'=>'Minutes'],'westernunion'=>['rate'=>199.80,'fee'=>5.50,'time'=>'1-2 days']],
+        'EUR' => ['wise'=>['rate'=>301.90,'fee'=>3.80,'time'=>'Instant'],'worldremit'=>['rate'=>299.40,'fee'=>2.99,'time'=>'Minutes'],'remitly'=>['rate'=>298.00,'fee'=>0,'time'=>'Minutes'],'westernunion'=>['rate'=>294.50,'fee'=>6.20,'time'=>'1-2 days']],
     ];
     return $defaults[strtoupper($cur)] ?? $defaults['GBP'];
 }
@@ -560,7 +589,7 @@ function rpk_settings_page() {
         <form method="post">
             <?php wp_nonce_field('rpk_nonce'); ?>
             <table class="form-table">
-                <tr><th>Wise Affiliate URL</th><td><input name="aff_wise" type="url" value="<?= esc_attr(get_option('rpk_aff_wise','')) ?>" class="large-text" placeholder="https://wise.com/invite/..."></td></tr>
+                <tr><th>Wise Affiliate URL</th><td><input name="aff_wise" type="url" value="<?= esc_attr(get_option('rpk_aff_wise','')) ?>" class="large-text" placeholder="https://wise.com/invite"></td></tr>
                 <tr><th>WorldRemit Affiliate URL</th><td><input name="aff_wr" type="url" value="<?= esc_attr(get_option('rpk_aff_wr','')) ?>" class="large-text"></td></tr>
                 <tr><th>Remitly Affiliate URL</th><td><input name="aff_remitly" type="url" value="<?= esc_attr(get_option('rpk_aff_remitly','')) ?>" class="large-text"></td></tr>
                 <tr><th>Western Union Affiliate URL</th><td><input name="aff_wu" type="url" value="<?= esc_attr(get_option('rpk_aff_wu','')) ?>" class="large-text"></td></tr>
