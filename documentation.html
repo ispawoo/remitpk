@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RemitPK Theme — Documentation v2.0</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0A0A0F;--ink2:#3A3A4A;--ink3:#7A7A90;
+  --paper:#FAFAF8;--surface:#F2F2EF;
+  --accent:#1A6B4A;--accent2:#22915F;--accent-lt:#E8F5EF;
+  --gold:#C9A84C;--red:#C53030;
+  --border:rgba(10,10,15,.08);--border2:rgba(10,10,15,.14);
+  --r:12px;--sh:0 2px 8px rgba(10,10,15,.07),0 8px 28px rgba(10,10,15,.06);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;font-size:15px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:'Consolas','Courier New',monospace;font-size:13px;background:#f0f0ee;padding:2px 6px;border-radius:4px;color:var(--accent)}
+pre{background:#0D0D12;color:#e8e8e0;padding:20px 24px;border-radius:var(--r);overflow-x:auto;margin:16px 0}
+pre code{background:none;padding:0;color:inherit;font-size:13px}
+img{max-width:100%}
+
+/* LAYOUT */
+.doc-wrap{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.sidebar{
+  position:fixed;top:0;left:0;bottom:0;width:260px;
+  background:#0D0D12;overflow-y:auto;padding:0 0 32px;
+  border-right:1px solid rgba(255,255,255,.06);
+}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:2px}
+.sidebar-logo{padding:24px 20px 20px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:8px}
+.sidebar-logo h1{font-size:18px;font-weight:700;color:#fff;letter-spacing:-.5px}
+.sidebar-logo p{font-size:11px;color:rgba(255,255,255,.4);margin-top:4px}
+.sidebar-section{padding:16px 20px 6px;font-size:10px;font-weight:700;color:rgba(255,255,255,.25);text-transform:uppercase;letter-spacing:.1em}
+.sidebar-link{display:block;padding:7px 20px;font-size:13px;color:rgba(255,255,255,.55);transition:.15s;border-left:2px solid transparent}
+.sidebar-link:hover{color:#fff;background:rgba(255,255,255,.04);border-left-color:var(--accent);text-decoration:none}
+.sidebar-link.active{color:#fff;background:rgba(26,107,74,.15);border-left-color:var(--accent)}
+.sidebar-ver{padding:16px 20px;margin-top:16px;border-top:1px solid rgba(255,255,255,.06);font-size:11px;color:rgba(255,255,255,.25)}
+.sidebar-ver a{color:rgba(255,255,255,.4)}
+
+.content{margin-left:260px;padding:48px 56px 80px;max-width:900px}
+
+/* HEADER */
+.doc-header{background:linear-gradient(135deg,var(--accent) 0%,#0A4A30 100%);border-radius:var(--r);padding:40px 44px;margin-bottom:44px;color:#fff}
+.doc-header h1{font-size:32px;font-weight:800;letter-spacing:-1px;margin-bottom:8px}
+.doc-header p{font-size:16px;opacity:.8;max-width:500px;font-weight:300}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:100px;font-size:11px;font-weight:600;background:rgba(255,255,255,.15);color:#fff}
+
+/* CONTENT STYLES */
+.doc-section{margin-bottom:56px;padding-bottom:56px;border-bottom:1px solid var(--border)}
+.doc-section:last-child{border-bottom:none;margin-bottom:0}
+.doc-section h2{font-size:24px;font-weight:700;color:var(--ink);letter-spacing:-.5px;margin-bottom:6px;padding-top:4px}
+.doc-section h3{font-size:17px;font-weight:600;color:var(--ink);margin:28px 0 10px;padding-left:12px;border-left:3px solid var(--accent)}
+.doc-section p{font-size:15px;color:var(--ink2);line-height:1.75;margin-bottom:14px;font-weight:300}
+.doc-section ul,.doc-section ol{margin:0 0 16px 20px}
+.doc-section li{font-size:14px;color:var(--ink2);line-height:1.7;margin-bottom:6px}
+.doc-section li strong{color:var(--ink);font-weight:600}
+.section-tag{display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:100px;background:var(--accent-lt);color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+
+/* CARDS */
+.card{background:#fff;border-radius:var(--r);border:1px solid var(--border);padding:24px;margin-bottom:14px;box-shadow:var(--sh)}
+.card h4{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.card p{font-size:13px;color:var(--ink2);margin-bottom:0;font-weight:300;line-height:1.6}
+
+/* FILE TREE */
+.file-tree{background:#0D0D12;border-radius:var(--r);padding:24px;margin:16px 0;overflow-x:auto}
+.file-tree pre{background:none;padding:0;margin:0}
+.file-tree .dir{color:#5B9BD5}
+.file-tree .file{color:#9CDCFE}
+.file-tree .comment{color:#6A9955;font-style:italic}
+
+/* STEPS */
+.step-list{counter-reset:steps;list-style:none;margin-left:0!important;padding:0}
+.step-list li{counter-increment:steps;display:flex;gap:16px;align-items:flex-start;margin-bottom:20px;padding:20px;background:#fff;border-radius:var(--r);border:1px solid var(--border);box-shadow:var(--sh)}
+.step-list li::before{content:counter(steps);width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step-list li strong{display:block;font-size:15px;color:var(--ink);margin-bottom:4px;font-weight:600}
+.step-list li span{font-size:13px;color:var(--ink2);line-height:1.6;font-weight:300}
+
+/* TABLE */
+.doc-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}
+.doc-table th{text-align:left;padding:10px 14px;background:var(--surface);border-bottom:2px solid var(--border2);font-weight:600;color:var(--ink2);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.doc-table td{padding:12px 14px;border-bottom:1px solid var(--border);color:var(--ink2);vertical-align:top}
+.doc-table tr:hover td{background:var(--surface)}
+.doc-table code{font-size:12px}
+.status-ok{color:var(--accent);font-weight:600}
+.status-warn{color:var(--gold);font-weight:600}
+
+/* ALERT */
+.alert{padding:16px 20px;border-radius:var(--rs,8px);margin:16px 0;font-size:14px;line-height:1.6}
+.alert-info{background:#EBF3FF;border-left:4px solid #3B82F6;color:#1E40AF}
+.alert-success{background:var(--accent-lt);border-left:4px solid var(--accent);color:#064E3B}
+.alert-warn{background:#FBF6EA;border-left:4px solid var(--gold);color:#92660A}
+.alert-danger{background:#FEF2F2;border-left:4px solid var(--red);color:#7F1D1D}
+
+/* CHANGELOG */
+.changelog-item{border-left:2px solid var(--border);padding-left:20px;margin-bottom:24px;position:relative}
+.changelog-item::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--accent);position:absolute;left:-6px;top:5px}
+.changelog-ver{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.changelog-date{font-size:12px;color:var(--ink3);margin-bottom:10px}
+.changelog-changes li{font-size:13px;color:var(--ink2);margin-bottom:4px}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .doc-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;width:100%}
+  .content{margin-left:0;padding:28px 20px 60px}
+}
+</style>
+</head>
+<body>
+
+<div class="doc-wrap">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <h1>🇵🇰 RemitPK</h1>
+    <p>Theme Documentation v2.0.0</p>
+  </div>
+
+  <div class="sidebar-section">Getting Started</div>
+  <a class="sidebar-link active" href="#overview">Overview</a>
+  <a class="sidebar-link" href="#requirements">Requirements</a>
+  <a class="sidebar-link" href="#installation">Installation</a>
+  <a class="sidebar-link" href="#quick-setup">Quick Setup</a>
+
+  <div class="sidebar-section">Configuration</div>
+  <a class="sidebar-link" href="#settings">Theme Settings</a>
+  <a class="sidebar-link" href="#affiliate">Affiliate Links</a>
+  <a class="sidebar-link" href="#rates">Rate Updates</a>
+  <a class="sidebar-link" href="#pages">Pages & Navigation</a>
+
+  <div class="sidebar-section">Features</div>
+  <a class="sidebar-link" href="#calculator">Rate Calculator</a>
+  <a class="sidebar-link" href="#providers">Provider Reviews</a>
+  <a class="sidebar-link" href="#corridors">Corridors</a>
+  <a class="sidebar-link" href="#blog">Blog</a>
+
+  <div class="sidebar-section">Advanced</div>
+  <a class="sidebar-link" href="#github-actions">GitHub Actions</a>
+  <a class="sidebar-link" href="#api">REST API</a>
+  <a class="sidebar-link" href="#customization">Customization</a>
+  <a class="sidebar-link" href="#seo">SEO Tips</a>
+
+  <div class="sidebar-section">Reference</div>
+  <a class="sidebar-link" href="#files">File Structure</a>
+  <a class="sidebar-link" href="#changelog">Changelog</a>
+  <a class="sidebar-link" href="#support">Support</a>
+
+  <div class="sidebar-ver">
+    v2.0.0 · By <a href="https://github.com/ispawoo" target="_blank">Yasir Ispawoo</a><br>
+    <a href="https://github.com/ispawoo" target="_blank">github.com/ispawoo</a>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="content">
+
+  <div class="doc-header">
+    <h1>RemitPK Theme Documentation</h1>
+    <p>Complete guide to installing, configuring, and customizing your Pakistan remittance comparison website.</p>
+    <div class="badges">
+      <span class="badge">✓ Version 2.0.0</span>
+      <span class="badge">✓ WordPress 6.0+</span>
+      <span class="badge">✓ PHP 8.0+</span>
+      <span class="badge">✓ One-click install</span>
+      <span class="badge">✓ Mobile responsive</span>
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="doc-section" id="overview">
+    <div class="section-tag">Overview</div>
+    <h2>What is RemitPK?</h2>
+    <p>RemitPK is a complete WordPress theme for building a Pakistan remittance comparison website. Upload the ZIP file, activate the theme, and your entire site is ready in under 2 minutes — no coding required.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0">
+      <div class="card"><h4>⚡ One-Click Setup</h4><p>All pages auto-created on activation. No manual page creation needed.</p></div>
+      <div class="card"><h4>📊 Live Calculator</h4><p>Real-time rate comparison for GBP, AED, SAR, USD and CAD to PKR.</p></div>
+      <div class="card"><h4>🏦 4 Provider Reviews</h4><p>Individual detailed pages for Wise, WorldRemit, Remitly, Western Union.</p></div>
+      <div class="card"><h4>🌍 6 Corridors</h4><p>UK, UAE, Saudi Arabia, USA, Canada, Europe → Pakistan comparisons.</p></div>
+      <div class="card"><h4>📱 Mobile Ready</h4><p>Fully responsive design. Works perfectly on all screen sizes.</p></div>
+      <div class="card"><h4>💰 Affiliate Ready</h4><p>Paste your affiliate links in settings. All buttons update automatically.</p></div>
+    </div>
+  </div>
+
+  <!-- REQUIREMENTS -->
+  <div class="doc-section" id="requirements">
+    <div class="section-tag">Requirements</div>
+    <h2>System Requirements</h2>
+    <table class="doc-table">
+      <thead><tr><th>Component</th><th>Minimum</th><th>Recommended</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><strong>WordPress</strong></td><td>6.0</td><td>6.5+</td><td class="status-ok">✓ Required</td></tr>
+        <tr><td><strong>PHP</strong></td><td>8.0</td><td>8.2+</td><td class="status-ok">✓ Required</td></tr>
+        <tr><td><strong>MySQL</strong></td><td>5.7</td><td>8.0</td><td class="status-ok">✓ Required</td></tr>
+        <tr><td><strong>Hostinger</strong></td><td>Business Hosting</td><td>Business Hosting</td><td class="status-ok">✓ Confirmed working</td></tr>
+        <tr><td><strong>SSL Certificate</strong></td><td>Required</td><td>Let's Encrypt (free)</td><td class="status-warn">⚠ Enable in Hostinger</td></tr>
+        <tr><td><strong>Memory Limit</strong></td><td>128MB</td><td>256MB</td><td class="status-ok">✓ Standard</td></tr>
+      </tbody>
+    </table>
+
+    <div class="alert alert-info">
+      <strong>Hostinger note:</strong> Enable LiteSpeed Cache plugin for best performance on Hostinger servers. It integrates natively with Hostinger's LiteSpeed server for maximum speed.
+    </div>
+  </div>
+
+  <!-- INSTALLATION -->
+  <div class="doc-section" id="installation">
+    <div class="section-tag">Installation</div>
+    <h2>Installing the Theme</h2>
+
+    <ol class="step-list">
+      <li>
+        <div>
+          <strong>Upload the theme ZIP</strong>
+          <span>Go to <code>WordPress Admin → Appearance → Themes → Add New → Upload Theme</code>. Click "Choose File", select <code>remitpk-theme.zip</code>, then click "Install Now".</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Activate the theme</strong>
+          <span>After installation completes, click "Activate". The theme will automatically create all required pages (Home, Corridors, Live Rates, Providers, Blog, About, Contact, Disclaimer).</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Set the front page</strong>
+          <span>Go to <code>Settings → Reading → "A static page"</code>. Set "Front page" to <strong>Home</strong>. Click "Save Changes".</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Configure affiliate links</strong>
+          <span>Go to <code>Appearance → Theme Settings</code> (or <code>Settings → RemitPK</code>). Paste your affiliate links for Wise, WorldRemit, Remitly, and Western Union. Click "Save Settings".</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Done! Visit your site</strong>
+          <span>Open your website URL. The full RemitPK site is live with calculator, provider pages, corridors, blog, and all navigation working.</span>
+        </div>
+      </li>
+    </ol>
+
+    <div class="alert alert-warn">
+      <strong>If you see a blank page:</strong> Go to <code>Settings → Permalinks</code> and click "Save Changes" (even without changing anything). This refreshes WordPress rewrite rules.
+    </div>
+  </div>
+
+  <!-- QUICK SETUP -->
+  <div class="doc-section" id="quick-setup">
+    <div class="section-tag">Quick Setup</div>
+    <h2>2-Minute Setup Checklist</h2>
+    <ul>
+      <li>☐ Theme uploaded and activated</li>
+      <li>☐ Front page set to "Home" in Settings → Reading</li>
+      <li>☐ Affiliate links added in Theme Settings</li>
+      <li>☐ SSL enabled in Hostinger hPanel</li>
+      <li>☐ LiteSpeed Cache plugin installed</li>
+      <li>☐ Rank Math SEO plugin installed and configured</li>
+      <li>☐ Google Analytics code added</li>
+      <li>☐ Google Search Console sitemap submitted</li>
+    </ul>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="doc-section" id="settings">
+    <div class="section-tag">Configuration</div>
+    <h2>Theme Settings Page</h2>
+    <p>After activation, go to <code>Appearance → Theme Settings</code> to configure your site.</p>
+
+    <table class="doc-table">
+      <thead><tr><th>Setting</th><th>Description</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Wise Affiliate URL</strong></td><td>Your Wise affiliate/referral link</td><td><code>https://wise.com/invite/u/...</code></td></tr>
+        <tr><td><strong>WorldRemit Affiliate URL</strong></td><td>Your WorldRemit affiliate link (from Impact.com)</td><td><code>https://www.worldremit.com/?...</code></td></tr>
+        <tr><td><strong>Remitly Affiliate URL</strong></td><td>Your Remitly affiliate link (from CueLinks)</td><td><code>https://www.remitly.com/?...</code></td></tr>
+        <tr><td><strong>Western Union Affiliate URL</strong></td><td>Your Western Union affiliate link</td><td><code>https://www.westernunion.com/?...</code></td></tr>
+      </tbody>
+    </table>
+
+    <div class="alert alert-success">
+      <strong>Pro tip:</strong> Use ThirstyAffiliates plugin to cloak your affiliate links. This looks more professional and gives you click tracking. Example: <code>yoursite.com/go/wise</code> instead of a long affiliate URL.
+    </div>
+  </div>
+
+  <!-- AFFILIATE -->
+  <div class="doc-section" id="affiliate">
+    <div class="section-tag">Monetization</div>
+    <h2>Getting Affiliate Links</h2>
+
+    <h3>Wise Affiliate Program</h3>
+    <p>Apply at <a href="https://wise.com/gb/affiliate-program" target="_blank">wise.com/gb/affiliate-program</a>. You earn <strong>£20 per new personal account</strong> and <strong>£50 per business account</strong>. The program runs on Impact.com. Lifetime cookie — if a user ever signs up after clicking your link, you earn commission.</p>
+
+    <h3>WorldRemit Affiliate Program</h3>
+    <p>Apply via <a href="https://impact.com" target="_blank">Impact.com</a> — search for "WorldRemit". You earn <strong>£20-£40 per new customer</strong> who completes their first transfer. 45-day cookie.</p>
+
+    <h3>Remitly Affiliate Program</h3>
+    <p>Apply via <a href="https://www.cuelinks.com" target="_blank">CueLinks.com</a> (accepts Pakistani publishers) or direct application. Earn <strong>$5-$20 per first transfer</strong>. 30-day cookie.</p>
+
+    <h3>Western Union Affiliate Program</h3>
+    <p>Apply via <a href="https://www.awin.com" target="_blank">AWIN</a> or Commission Junction. Earn a commission per completed transfer. Good for high-volume traffic.</p>
+  </div>
+
+  <!-- RATES -->
+  <div class="doc-section" id="rates">
+    <div class="section-tag">Rates</div>
+    <h2>Updating Exchange Rates</h2>
+    <p>The theme comes with hardcoded fallback rates that display until you set up automatic updates. There are two ways to update rates:</p>
+
+    <h3>Option 1: Manual update via REST API</h3>
+    <p>Send a POST request to your site's REST API endpoint:</p>
+    <pre><code>POST https://yoursite.com/wp-json/remitpk/v1/rates/update
+
+Headers:
+  Authorization: Basic {base64(username:app_password)}
+  Content-Type: application/json
+
+Body:
+{
+  "currency": "GBP",
+  "rates": {
+    "wise":         {"rate": 353.20, "fee": 4.13, "time": "Instant"},
+    "worldremit":   {"rate": 350.80, "fee": 2.99, "time": "Minutes"},
+    "remitly":      {"rate": 349.50, "fee": 0,    "time": "Minutes"},
+    "westernunion": {"rate": 343.20, "fee": 9.90, "time": "1-2 days"}
+  }
+}</code></pre>
+
+    <h3>Option 2: GitHub Actions (automated, recommended)</h3>
+    <p>Set up a free GitHub Actions workflow to update rates automatically every 4 hours. See the <a href="#github-actions">GitHub Actions section</a> below.</p>
+
+    <h3>WordPress App Password setup</h3>
+    <ol>
+      <li>Go to <code>WordPress Admin → Users → Your Profile</code></li>
+      <li>Scroll to "Application Passwords"</li>
+      <li>Enter name "Rate Updater" → click "Add New Application Password"</li>
+      <li>Copy the generated password (only shown once)</li>
+      <li>Use this password in your GitHub Actions secrets</li>
+    </ol>
+  </div>
+
+  <!-- PAGES -->
+  <div class="doc-section" id="pages">
+    <div class="section-tag">Pages</div>
+    <h2>Pages & Navigation</h2>
+    <p>All pages are automatically created when you activate the theme. Here is a complete list:</p>
+
+    <table class="doc-table">
+      <thead><tr><th>Page</th><th>URL Slug</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Home</strong></td><td><code>/home/</code></td><td>Hero, calculator, corridors, rate table, blog preview, FAQ</td></tr>
+        <tr><td><strong>Corridors</strong></td><td><code>/corridors/</code></td><td>All 6 sending corridors with live rate comparison</td></tr>
+        <tr><td><strong>Live Rates</strong></td><td><code>/live-rates/</code></td><td>PKR exchange rate tracker with chart for GBP/AED/SAR/USD</td></tr>
+        <tr><td><strong>Providers</strong></td><td><code>/providers/</code></td><td>Overview of all 4 providers with scores and quick links</td></tr>
+        <tr><td><strong>Wise Review</strong></td><td>(via Providers page)</td><td>Detailed Wise review with scores, pros/cons, rate table</td></tr>
+        <tr><td><strong>WorldRemit Review</strong></td><td>(via Providers page)</td><td>Detailed WorldRemit review</td></tr>
+        <tr><td><strong>Remitly Review</strong></td><td>(via Providers page)</td><td>Detailed Remitly review</td></tr>
+        <tr><td><strong>Western Union Review</strong></td><td>(via Providers page)</td><td>Detailed Western Union review</td></tr>
+        <tr><td><strong>Blog</strong></td><td><code>/remitpk-blog/</code></td><td>6 sample blog articles with category filters</td></tr>
+        <tr><td><strong>About</strong></td><td><code>/about/</code></td><td>About page with stats and team section</td></tr>
+        <tr><td><strong>Contact</strong></td><td><code>/contact/</code></td><td>Contact form with email, location, partnerships info</td></tr>
+        <tr><td><strong>Disclaimer</strong></td><td><code>/disclaimer/</code></td><td>Affiliate disclosure and legal disclaimer</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CALCULATOR -->
+  <div class="doc-section" id="calculator">
+    <div class="section-tag">Feature</div>
+    <h2>Live Rate Calculator</h2>
+    <p>The calculator appears in the hero section on the homepage. Users can:</p>
+    <ul>
+      <li>Enter any amount (£1 to £99,999)</li>
+      <li>Select source currency (GBP, AED, SAR, USD, CAD)</li>
+      <li>See all 4 providers ranked best to worst</li>
+      <li>See exact PKR received, fee charged, and exchange rate</li>
+      <li>Click any result to go directly to the provider (via your affiliate link)</li>
+    </ul>
+    <p>The calculator updates instantly as the user types — no page reload needed.</p>
+
+    <div class="alert alert-info">
+      The calculator uses rates from WordPress options (updated via REST API). If no rates have been saved yet, it falls back to hardcoded default rates so the calculator always works.
+    </div>
+  </div>
+
+  <!-- PROVIDERS -->
+  <div class="doc-section" id="providers">
+    <div class="section-tag">Feature</div>
+    <h2>Provider Review Pages</h2>
+    <p>Each provider has its own detailed review page accessible from the Providers listing page. Each review includes:</p>
+    <ul>
+      <li><strong>Score card</strong> — Overall score (e.g. 9.2/10) with breakdown by category</li>
+      <li><strong>Star rating</strong> — Visual 5-star display</li>
+      <li><strong>Pros & cons</strong> — Bullet-point list specific to each provider</li>
+      <li><strong>Quick facts</strong> — Best for, min/max transfer, delivery time, payment method</li>
+      <li><strong>Detailed review</strong> — 3-4 paragraphs explaining the service</li>
+      <li><strong>Live rate table</strong> — Current rates vs other providers</li>
+      <li><strong>Affiliate CTA</strong> — "Open [Provider] Account →" button with your affiliate link</li>
+    </ul>
+
+    <p>To navigate to a provider review, click any provider card on the <strong>Providers</strong> page, or click "Read Review →" on provider cards.</p>
+  </div>
+
+  <!-- CORRIDORS -->
+  <div class="doc-section" id="corridors">
+    <div class="section-tag">Feature</div>
+    <h2>Money Transfer Corridors</h2>
+    <p>The Corridors page shows 6 sending routes to Pakistan:</p>
+    <ul>
+      <li>🇬🇧 UK → Pakistan (GBP)</li>
+      <li>🇦🇪 UAE → Pakistan (AED)</li>
+      <li>🇸🇦 Saudi Arabia → Pakistan (SAR)</li>
+      <li>🇺🇸 USA → Pakistan (USD)</li>
+      <li>🇨🇦 Canada → Pakistan (CAD)</li>
+      <li>🇪🇺 Europe → Pakistan (EUR)</li>
+    </ul>
+    <p>Each corridor card shows the best available PKR rate. Below the cards, a live rate table compares all providers for the selected currency. Users can switch currencies using the currency tab buttons.</p>
+  </div>
+
+  <!-- BLOG -->
+  <div class="doc-section" id="blog">
+    <div class="section-tag">Feature</div>
+    <h2>Blog & Articles</h2>
+    <p>The theme includes 6 pre-written blog article summaries covering:</p>
+    <ul>
+      <li>Wise vs Western Union comparison</li>
+      <li>How to use Wise guide</li>
+      <li>UAE to Pakistan best services</li>
+      <li>Roshan Digital Account guide</li>
+      <li>SAR to PKR comparison</li>
+      <li>Instant transfer comparison</li>
+    </ul>
+    <p>These are demonstration articles. To add real blog posts, create WordPress posts normally via <code>Posts → Add New</code>. Real WordPress posts will display on the blog page once published.</p>
+  </div>
+
+  <!-- GITHUB ACTIONS -->
+  <div class="doc-section" id="github-actions">
+    <div class="section-tag">Advanced</div>
+    <h2>GitHub Actions — Auto Rate Updates</h2>
+    <p>Set up automated rate updates using GitHub Actions (completely free). This updates your exchange rates every 4 hours automatically.</p>
+
+    <h3>Step 1: Create GitHub repository</h3>
+    <p>Create a new private GitHub repository called <code>remitpk-rates</code>.</p>
+
+    <h3>Step 2: Add GitHub Secrets</h3>
+    <p>In your GitHub repo: <code>Settings → Secrets → Actions → New repository secret</code>. Add these secrets:</p>
+    <table class="doc-table">
+      <thead><tr><th>Secret Name</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td><code>WP_URL</code></td><td>Your WordPress site URL e.g. <code>https://remitpk.com</code></td></tr>
+        <tr><td><code>WP_USERNAME</code></td><td>Your WordPress admin username</td></tr>
+        <tr><td><code>WP_APP_PASS</code></td><td>WordPress Application Password (from Users → Profile)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Step 3: Create workflow file</h3>
+    <p>Create <code>.github/workflows/update-rates.yml</code>:</p>
+    <pre><code>name: Update RemitPK Exchange Rates
+on:
+  schedule:
+    - cron: '0 */4 * * *'  # Every 4 hours
+  workflow_dispatch:        # Manual trigger
+
+jobs:
+  update-rates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update GBP rates
+        run: |
+          curl -s -X POST \
+            -H "Authorization: Basic $(echo -n '${{ secrets.WP_USERNAME }}:${{ secrets.WP_APP_PASS }}' | base64)" \
+            -H "Content-Type: application/json" \
+            -d '{
+              "currency": "GBP",
+              "rates": {
+                "wise":         {"rate": 353.20, "fee": 4.13, "time": "Instant"},
+                "worldremit":   {"rate": 350.80, "fee": 2.99, "time": "Minutes"},
+                "remitly":      {"rate": 349.50, "fee": 0,    "time": "Minutes"},
+                "westernunion": {"rate": 343.20, "fee": 9.90, "time": "1-2 days"}
+              }
+            }' \
+            ${{ secrets.WP_URL }}/wp-json/remitpk/v1/rates/update
+          echo "GBP rates updated"</code></pre>
+
+    <div class="alert alert-success">
+      Once set up, GitHub Actions runs automatically every 4 hours. You can also trigger it manually from the Actions tab in GitHub. It is completely free for public and private repos.
+    </div>
+  </div>
+
+  <!-- API -->
+  <div class="doc-section" id="api">
+    <div class="section-tag">Advanced</div>
+    <h2>REST API Endpoints</h2>
+
+    <table class="doc-table">
+      <thead><tr><th>Method</th><th>Endpoint</th><th>Auth</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>GET</code></td><td><code>/wp-json/remitpk/v1/rates?currency=GBP</code></td><td>Public</td><td>Get current rates for a currency</td></tr>
+        <tr><td><code>POST</code></td><td><code>/wp-json/remitpk/v1/rates/update</code></td><td>Admin</td><td>Update rates (used by GitHub Actions)</td></tr>
+        <tr><td><code>POST</code></td><td><code>/wp-json/remitpk/v1/contact</code></td><td>Public</td><td>Submit contact form</td></tr>
+      </tbody>
+    </table>
+
+    <h3>GET rates response example</h3>
+    <pre><code>{
+  "currency": "GBP",
+  "rates": {
+    "wise":         {"rate": 353.20, "fee": 4.13, "time": "Instant"},
+    "worldremit":   {"rate": 350.80, "fee": 2.99, "time": "Minutes"},
+    "remitly":      {"rate": 349.50, "fee": 0,    "time": "Minutes"},
+    "westernunion": {"rate": 343.20, "fee": 9.90, "time": "1-2 days"}
+  }
+}</code></pre>
+  </div>
+
+  <!-- CUSTOMIZATION -->
+  <div class="doc-section" id="customization">
+    <div class="section-tag">Advanced</div>
+    <h2>Customization</h2>
+
+    <h3>Changing brand colors</h3>
+    <p>Open <code>assets/app.css</code> and edit the CSS variables at the top of the file:</p>
+    <pre><code>:root {
+  --accent:     #1A6B4A;  /* Primary green — change this */
+  --accent2:    #22915F;  /* Hover green */
+  --accent-lt:  #E8F5EF;  /* Light green background */
+  --accent-xlt: #F3FAF6;  /* Extra light green */
+}</code></pre>
+
+    <h3>Adding a new provider</h3>
+    <p>In <code>assets/app.js</code>, find the <code>PROVS</code> array and add a new object following the same structure as the existing providers. Then add an SVG logo file to <code>assets/img/</code>.</p>
+
+    <h3>Adding a new corridor</h3>
+    <p>In <code>assets/app.js</code>, find the <code>CORS</code> array and add a new entry with the flag emoji, title, currency code, volume, and provider count.</p>
+
+    <h3>Editing rate fallback data</h3>
+    <p>In <code>assets/app.js</code>, find <code>var CHART_DATA</code> to edit chart values, and in <code>functions.php</code> find <code>rpk_rates()</code> function to edit fallback rates.</p>
+  </div>
+
+  <!-- SEO -->
+  <div class="doc-section" id="seo">
+    <div class="section-tag">SEO</div>
+    <h2>SEO Tips for RemitPK</h2>
+
+    <h3>Recommended plugins</h3>
+    <ul>
+      <li><strong>Rank Math SEO</strong> — Free, better than Yoast. Automatically handles sitemaps, schema, and meta tags.</li>
+      <li><strong>LiteSpeed Cache</strong> — Essential on Hostinger. Dramatically improves page speed scores.</li>
+    </ul>
+
+    <h3>Key pages to optimize</h3>
+    <table class="doc-table">
+      <thead><tr><th>Page</th><th>Target Keyword</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr><td>Homepage</td><td>"send money to Pakistan"</td><td class="status-ok">High</td></tr>
+        <tr><td>UK Corridor</td><td>"send money from UK to Pakistan"</td><td class="status-ok">High</td></tr>
+        <tr><td>UAE Corridor</td><td>"send money from UAE to Pakistan"</td><td class="status-ok">High</td></tr>
+        <tr><td>Wise Review</td><td>"Wise Pakistan review"</td><td class="status-warn">Medium</td></tr>
+        <tr><td>Live Rates</td><td>"GBP to PKR rate today"</td><td class="status-ok">High</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Submit sitemap to Google</h3>
+    <p>After installing Rank Math, go to <code>Rank Math → Sitemap</code> and copy your sitemap URL (usually <code>yoursite.com/sitemap_index.xml</code>). Submit this in Google Search Console.</p>
+  </div>
+
+  <!-- FILE STRUCTURE -->
+  <div class="doc-section" id="files">
+    <div class="section-tag">Reference</div>
+    <h2>File Structure</h2>
+    <div class="file-tree">
+      <pre><code><span class="dir">remitpk/</span>
+├── <span class="file">style.css</span>           <span class="comment"># Theme header — required by WordPress</span>
+├── <span class="file">functions.php</span>       <span class="comment"># Core: pages, REST API, settings, helpers</span>
+├── <span class="file">index.php</span>           <span class="comment"># Master template — renders all pages</span>
+├── <span class="file">front-page.php</span>      <span class="comment"># WordPress front page handler</span>
+├── <span class="file">page.php</span>            <span class="comment"># WordPress page fallback</span>
+├── <span class="file">404.php</span>             <span class="comment"># Custom 404 handler</span>
+├── <span class="file">screenshot.png</span>      <span class="comment"># Theme preview in WP admin</span>
+└── <span class="dir">assets/</span>
+    ├── <span class="file">app.css</span>           <span class="comment"># Complete stylesheet (all pages)</span>
+    ├── <span class="file">app.js</span>            <span class="comment"># Complete JS app (all pages + logic)</span>
+    └── <span class="dir">img/</span>
+        ├── <span class="file">wise.svg</span>        <span class="comment"># Wise logo</span>
+        ├── <span class="file">worldremit.svg</span>  <span class="comment"># WorldRemit logo</span>
+        ├── <span class="file">remitly.svg</span>     <span class="comment"># Remitly logo</span>
+        └── <span class="file">wu.svg</span>          <span class="comment"># Western Union logo</span></code></pre>
+    </div>
+  </div>
+
+  <!-- CHANGELOG -->
+  <div class="doc-section" id="changelog">
+    <div class="section-tag">Reference</div>
+    <h2>Changelog</h2>
+
+    <div class="changelog-item">
+      <div class="changelog-ver">Version 2.0.0</div>
+      <div class="changelog-date">May 2026</div>
+      <ul class="changelog-changes">
+        <li>✅ Added individual provider review pages (Wise, WorldRemit, Remitly, Western Union)</li>
+        <li>✅ Fixed navigation — header properly visible with green bottom border</li>
+        <li>✅ Added scroll-to-top button (appears after scrolling 400px)</li>
+        <li>✅ Fixed Live Rates page — currency cards now switch table and chart</li>
+        <li>✅ Fixed Corridors page — currency tabs now switch rate table</li>
+        <li>✅ Auto-scroll to top on every page navigation</li>
+        <li>✅ Added provider logos (SVG format, always loads)</li>
+        <li>✅ Added "Built by Yasir Ispawoo" credits in footer</li>
+        <li>✅ Added complete documentation</li>
+        <li>✅ Improved mobile navigation with fixed hamburger menu</li>
+        <li>✅ Added breadcrumb navigation on all inner pages</li>
+      </ul>
+    </div>
+
+    <div class="changelog-item">
+      <div class="changelog-ver">Version 1.0.0</div>
+      <div class="changelog-date">May 2026 — Initial Release</div>
+      <ul class="changelog-changes">
+        <li>✅ Initial theme release</li>
+        <li>✅ One-click installation with auto page creation</li>
+        <li>✅ Live rate calculator</li>
+        <li>✅ 6 corridor pages</li>
+        <li>✅ Basic provider listing</li>
+        <li>✅ Blog section</li>
+        <li>✅ Contact form</li>
+        <li>✅ REST API for rate updates</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SUPPORT -->
+  <div class="doc-section" id="support">
+    <div class="section-tag">Support</div>
+    <h2>Support & Contact</h2>
+
+    <div class="card">
+      <h4>👨‍💻 Theme Author</h4>
+      <p><strong>Yasir Ispawoo</strong><br>
+      GitHub: <a href="https://github.com/ispawoo" target="_blank">github.com/ispawoo</a><br>
+      For bug reports and feature requests, please open an issue on GitHub.</p>
+    </div>
+
+    <div class="card">
+      <h4>📚 Common Issues</h4>
+      <p>
+        <strong>Blank page after activation:</strong> Go to Settings → Permalinks → Save Changes.<br><br>
+        <strong>Navigation not working:</strong> Check that front page is set to "Home" in Settings → Reading.<br><br>
+        <strong>Calculator not updating:</strong> Clear browser cache and LiteSpeed Cache plugin cache.<br><br>
+        <strong>Images not loading:</strong> The SVG logos are embedded — if they don't show, the letter fallback appears automatically.
+      </p>
+    </div>
+
+    <div class="alert alert-info">
+      <strong>Theme version:</strong> 2.0.0 &nbsp;|&nbsp;
+      <strong>Author:</strong> Yasir Ispawoo &nbsp;|&nbsp;
+      <strong>GitHub:</strong> <a href="https://github.com/ispawoo" target="_blank">github.com/ispawoo</a>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<script>
+// Sidebar active link highlighting
+var links = document.querySelectorAll('.sidebar-link');
+var sections = document.querySelectorAll('.doc-section');
+
+window.addEventListener('scroll', function(){
+  var scrollY = window.scrollY + 80;
+  sections.forEach(function(sec){
+    var top = sec.offsetTop;
+    var bottom = top + sec.offsetHeight;
+    if(scrollY >= top && scrollY < bottom){
+      var id = sec.id;
+      links.forEach(function(l){ l.classList.remove('active'); });
+      var activeLink = document.querySelector('.sidebar-link[href="#'+id+'"]');
+      if(activeLink) activeLink.classList.add('active');
+    }
+  });
+});
+
+links.forEach(function(link){
+  link.addEventListener('click', function(){
+    links.forEach(function(l){ l.classList.remove('active'); });
+    this.classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>

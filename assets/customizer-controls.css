@@ -1,0 +1,99 @@
+/* RemitPK Customizer Controls Styles */
+
+/* Panel badge */
+.rpk-panel-badge {
+    font-size: 16px;
+    margin-left: 6px;
+    vertical-align: middle;
+}
+
+/* Tips */
+.rpk-tip {
+    background: #f0f8f4;
+    border-left: 3px solid #1A6B4A;
+    border-radius: 0 6px 6px 0;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: #3A3A4A;
+    line-height: 1.5;
+    margin: 4px 12px 12px;
+}
+
+/* Font preview */
+.rpk-font-preview {
+    background: #f5f5f3;
+    border-radius: 6px;
+    padding: 10px 12px;
+    border: 1px solid #e0e0dc;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Color preview bar */
+.rpk-color-preview {
+    transition: background 0.2s;
+}
+
+/* Affiliate status */
+.rpk-aff-status {
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-top: 4px;
+    font-weight: 500;
+}
+.rpk-aff-set {
+    background: #E8F5EF;
+    color: #1A6B4A;
+}
+.rpk-aff-empty {
+    background: #FBF6EA;
+    color: #92660A;
+}
+
+/* Section headers in RemitPK panel */
+#customize-panel-rpk_panel .accordion-section-title {
+    font-weight: 600;
+}
+
+/* Highlight active section */
+#customize-panel-rpk_panel .accordion-section.open > .accordion-section-title {
+    color: #1A6B4A;
+    border-left: 3px solid #1A6B4A;
+    padding-left: 9px;
+}
+
+/* Panel title */
+#accordion-panel-rpk_panel > .accordion-section-title {
+    background: linear-gradient(135deg, #1A6B4A, #0A4A30) !important;
+    color: #fff !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.02em;
+}
+#accordion-panel-rpk_panel > .accordion-section-title:hover {
+    background: linear-gradient(135deg, #22915F, #1A6B4A) !important;
+    color: #fff !important;
+}
+#accordion-panel-rpk_panel > .accordion-section-title::after {
+    border-top-color: #fff !important;
+}
+#accordion-panel-rpk_panel.open > .accordion-section-title::after {
+    border-bottom-color: #fff !important;
+}
+
+/* Section icons */
+#accordion-section-rpk_identity > .accordion-section-title::before   { content: '🏷️ '; }
+#accordion-section-rpk_colors > .accordion-section-title::before     { content: '🎨 '; }
+#accordion-section-rpk_typography > .accordion-section-title::before { content: '🔤 '; }
+#accordion-section-rpk_hero > .accordion-section-title::before       { content: '🏠 '; }
+#accordion-section-rpk_calculator > .accordion-section-title::before { content: '🔢 '; }
+#accordion-section-rpk_affiliate > .accordion-section-title::before  { content: '💰 '; }
+#accordion-section-rpk_about > .accordion-section-title::before      { content: 'ℹ️ '; }
+#accordion-section-rpk_contact > .accordion-section-title::before    { content: '📬 '; }
+#accordion-section-rpk_newsletter > .accordion-section-title::before { content: '📧 '; }
+#accordion-section-rpk_social > .accordion-section-title::before     { content: '📱 '; }
+#accordion-section-rpk_footer > .accordion-section-title::before     { content: '🦶 '; }
+#accordion-section-rpk_display > .accordion-section-title::before    { content: '⚙️ '; }
+#accordion-section-rpk_rates_manual > .accordion-section-title::before { content: '💱 '; }
